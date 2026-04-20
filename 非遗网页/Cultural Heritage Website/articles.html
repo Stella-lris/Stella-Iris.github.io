@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>非遗制作工艺 - 回响巷</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+        }
+
+        /* 导航栏样式 */
+        .navbar-custom {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .back-link {
+            color: white !important;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        /* 页面标题 */
+        .page-header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 60px 0 40px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-header h1 {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        /* 文章分类区域 */
+        .article-category {
+            background: white;
+            padding: 40px;
+            margin-bottom: 40px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .category-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .article-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .article-item {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            background: #f9f9f9;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .article-item:hover {
+            background: #f0f0f0;
+            transform: translateX(5px);
+        }
+
+        .article-image {
+            flex-shrink: 0;
+            width: 280px;
+            height: 180px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .article-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .article-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .article-content h3 {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .article-content p {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .article-meta {
+            font-size: 13px;
+            color: #999;
+        }
+
+        /* 页脚 */
+        .footer {
+            background: #333;
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .article-item {
+                flex-direction: column;
+            }
+
+            .article-image {
+                width: 100%;
+                height: 200px;
+            }
+
+            .page-header h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="main.html">回响巷</a>
+            <a class="back-link" href="main.html">← 返回首页</a>
+        </div>
+    </nav>
+
+    <!-- 页面标题 -->
+    <div class="page-header">
+        <div class="container">
+            <h1>非遗制作工艺</h1>
+            <p>深入了解传统工艺的精湛技艺与文化底蕴</p>
+        </div>
+    </div>
+
+    <!-- 文章内容 -->
+    <div class="container">
+        <!-- 第一列：陶瓷工艺 -->
+        <section class="article-category">
+            <h2 class="category-title">陶瓷工艺</h2>
+            <div class="article-list">
+                <div class="article-item">
+                    <div class="article-image">
+                        <img src="img/1.jpg" alt="景泰蓝">
+                    </div>
+                    <div class="article-content">
+                        <h3>景泰蓝制作技艺详解</h3>
+                        <p>景泰蓝，又称"铜胎掐丝珐琅"，是中国著名的传统手工艺品。它以铜为胎，用细扁铜丝做线条，在铜胎上捏出各种图案花纹，再将五彩珐琅点填在花纹内，经烧制、磨平镀金而成。整个制作过程极为复杂，需要经过设计、制胎、掐丝、点蓝、烧蓝、磨光、镀金等多道工序。</p>
+                        <div class="article-meta">发布日期：2024-01-15 | 阅读次数：1,234</div>
+                    </div>
+                </div>
+                <div class="article-item">
+                    <div class="article-image">
+                        <img src="img/2.jpg" alt="紫砂壶">
+                    </div>
+                    <div class="article-content">
+                        <h3>宜兴紫砂壶的制作工艺</h3>
+                        <p>宜兴紫砂壶以其独特的材质和精湛的工艺闻名于世。紫砂泥料取自宜兴黄龙山，经过选矿、练泥、陈腐等工序后，由匠人手工拍打成型。每一把紫砂壶都需要经过数十道工序，历时数日才能完成。其独特的透气性和保温性，使之成为泡茶的绝佳器具。</p>
+                        <div class="article-meta">发布日期：2024-01-20 | 阅读次数：2,456</div>
+                    </div>
+                </div>
+                <div class="article-item">
+                    <div class="article-image">
+                        <img src="img/1.jpg" alt="青花瓷">
+                    </div>
+                    <div class="article-content">
+                        <h3>青花瓷的烧制工艺</h3>
+                        <p>青花瓷是中国陶瓷艺术的代表，以其白地蓝花的独特美感著称。制作青花瓷需要精选高岭土，经过拉坯、利坯、晾干后，用钴料在坯体上绘画纹饰，再施透明釉，最后在1300度高温下一次烧成。青花瓷的蓝色来源于钴料，不同产地的钴料会呈现出不同的蓝色效果。</p>
+                        <div class="article-meta">发布日期：2024-02-05 | 阅读次数：1,890</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第二列：纺织印染 -->
+        <section class="article-category">
+            <h2 class="category-title">纺织印染</h2>
+            <div class="article-list">
+                <div class="article-item">
+                    <div class="article-image">
+                        <img src="img/2.jpg" alt="蜡染">
+                    </div>
+                    <div class="article-content">
+                        <h3>苗族蜡染工艺</h3>
+                        <p>蜡染是中国古老的少数民族民间传统纺织印染手工艺。苗族人用蜡刀蘸熔化的蜡汁，在白布上绘制图案，然后浸入靛蓝染缸染色。由于蜡的防染作用，有蜡的地方保留白色，无蜡的地方染成蓝色。最后加热去蜡，蓝白相间的图案便显现出来。蜡染图案多以自然纹样为主，富有浓郁的民族特色。</p>
+                        <div class="article-meta">发布日期：2024-02-10 | 阅读次数：3,567</div>
+                    </div>
+                </div>
+                <div class="article-item">
+                    <div class="article-image">
+                        <img src="img/1.jpg" alt="刺绣">
+                    </div>
+                    <div class="article-content">
+                        <h3>苏绣的艺术特色与技法</h3>
+                        <p>苏绣是中国四大名绣之一，以苏州为中心的刺绣产品的总称。苏绣具有图案秀丽、构思巧妙、绣工细致、针法活泼、色彩清雅的独特风格。主要技法包括齐针、抢针、套针、施针等，通过不同的针法组合，可以表现出物象的质感和立体感。苏绣作品多以花鸟、山水、人物为题材。</p>
+                        <div class="article-meta">发布日期：2024-02-15 | 阅读次数：4,123</div>
+                    </div>
+                </div>
+                <div class="article-item">
+                    <div class="article-image">
+                        <img src="img/2.jpg" alt="织锦">
+                    </div>
+                    <div class="article-content">
+                        <h3>云锦的织造工艺</h3>
+                        <p>南京云锦是中国传统丝织工艺的巅峰之作，因其绚丽多彩、美如云霞而得名。云锦采用传统的提花木机织造，由拽花工和织手两人配合操作。其工艺特点是用金线、银线、孔雀羽线等珍贵材料，通过"通经断纬"的技法，织出各种精美图案。一件云锦作品往往需要数月甚至数年才能完成。</p>
+                        <div class="article-meta">发布日期：2024-02-20 | 阅读次数：2,890</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第三列：雕刻工艺 -->
+        <section class="article-category">
+            <h2 class="category-title">雕刻工艺</h2>
+            <div class="article-list">
+                <div class="article-item">
+                    <div class="article-image">
+                        <img src="img/1.jpg" alt="木雕">
+                    </div>
+                    <div class="article-content">
+                        <h3>东阳木雕的技艺传承</h3>
+                        <p>东阳木雕是中国民间雕刻艺术之一，因产于浙江东阳而得名。它以平面浮雕为主，层次丰富，立体感强。木雕艺人在木料上精心雕刻，通过浅浮雕、深浮雕、透雕等不同技法，创造出栩栩如生的图案。东阳木雕广泛应用于建筑装饰、家具制作和艺术品创作，具有浓厚的江南特色。</p>
+                        <div class="article-meta">发布日期：2024-03-01 | 阅读次数：3,234</div>
+                    </div>
+                </div>
+                <div class="article-item">
+                    <div class="article-image">
+                        <img src="img/2.jpg" alt="玉雕">
+                    </div>
+                    <div class="article-content">
+                        <h3>玉雕工艺的精妙之处</h3>
+                        <p>中国玉雕历史悠久，工艺精湛。玉雕师根据玉石的天然形状、颜色和纹理，巧妙设计并雕琢成各种艺术品。主要技法包括圆雕、浮雕、透雕等。玉雕讲究"因材施艺"，充分利用玉石的天然色泽，创造出"巧色"作品。一件优秀的玉雕作品，不仅工艺精湛，更要体现深厚的文化内涵。</p>
+                        <div class="article-meta">发布日期：2024-03-05 | 阅读次数：2,567</div>
+                    </div>
+                </div>
+                <div class="article-item">
+                    <div class="article-image">
+                        <img src="img/1.jpg" alt="石雕">
+                    </div>
+                    <div class="article-content">
+                        <h3>石雕艺术的传统技法</h3>
+                        <p>石雕是以各种石材为原料，通过雕刻制成的艺术品。中国石雕技艺源远流长，主要有圆雕、浮雕、线刻等技法。石雕艺人运用锤、錾、刀等工具，在坚硬的石头上精雕细琢，创造出人物、动物、山水等各种题材的作品。著名的石雕产地包括福建惠安、河北曲阳等地，各有其独特的艺术风格。</p>
+                        <div class="article-meta">发布日期：2024-03-10 | 阅读次数：1,987</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 回响巷 - 非遗文化平台 | 传承与弘扬中华优秀传统文化</p>
+        </div>
+    </footer>
+</body>
+</html>

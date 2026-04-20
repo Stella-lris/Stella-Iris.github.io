@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>非遗视频专区 - 回响巷</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+        }
+
+        /* 导航栏样式 */
+        .navbar-custom {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .back-link {
+            color: white !important;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        /* 页面标题 */
+        .page-header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 60px 0 40px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-header h1 {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        /* 视频分类区域 */
+        .video-category {
+            background: white;
+            padding: 40px;
+            margin-bottom: 40px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .category-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .video-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .video-item {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            background: #f9f9f9;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .video-item:hover {
+            background: #f0f0f0;
+            transform: translateX(5px);
+        }
+
+        .video-thumbnail {
+            flex-shrink: 0;
+            width: 280px;
+            height: 160px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .video-thumbnail video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-details {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .video-details h3 {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .video-details p {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .video-meta {
+            font-size: 13px;
+            color: #999;
+        }
+
+        /* 页脚 */
+        .footer {
+            background: #333;
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .video-item {
+                flex-direction: column;
+            }
+
+            .video-thumbnail {
+                width: 100%;
+                height: 200px;
+            }
+
+            .page-header h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="main.html">回响巷</a>
+            <a class="back-link" href="main.html">← 返回首页</a>
+        </div>
+    </nav>
+
+    <!-- 页面标题 -->
+    <div class="page-header">
+        <div class="container">
+            <h1>非遗视频专区</h1>
+            <p>探索更多精彩的非物质文化遗产视频内容</p>
+        </div>
+    </div>
+
+    <!-- 视频内容 -->
+    <div class="container">
+        <!-- 第一列：传统工艺 -->
+        <section class="video-category">
+            <h2 class="category-title">传统工艺</h2>
+            <div class="video-list">
+                <div class="video-item">
+                    <div class="video-thumbnail">
+                        <video controls poster="img/1.jpg">
+                            <source src="video1.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="video-details">
+                        <h3>传统剪纸艺术完整教程</h3>
+                        <p>从基础技法到高级创作，全面解析剪纸艺术的精髓</p>
+                        <div class="video-meta">时长：15:30 | 观看次数：1,234</div>
+                    </div>
+                </div>
+                <div class="video-item">
+                    <div class="video-thumbnail">
+                        <video controls poster="img/2.jpg">
+                            <source src="video2.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="video-details">
+                        <h3>陶瓷拉坯技巧详解</h3>
+                        <p>学习如何用手塑造出完美的陶瓷器型</p>
+                        <div class="video-meta">时长：22:15 | 观看次数：2,456</div>
+                    </div>
+                </div>
+                <div class="video-item">
+                    <div class="video-thumbnail">
+                        <video controls poster="img/1.jpg">
+                            <source src="video3.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="video-details">
+                        <h3>苏绣基础针法教学</h3>
+                        <p>掌握苏绣的核心针法和技巧</p>
+                        <div class="video-meta">时长：18:45 | 观看次数：1,890</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第二列：民俗表演 -->
+        <section class="video-category">
+            <h2 class="category-title">民俗表演</h2>
+            <div class="video-list">
+                <div class="video-item">
+                    <div class="video-thumbnail">
+                        <video controls poster="img/2.jpg">
+                            <source src="video4.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="video-details">
+                        <h3>皮影戏经典剧目选段</h3>
+                        <p>欣赏传统皮影戏的精彩表演</p>
+                        <div class="video-meta">时长：25:00 | 观看次数：3,567</div>
+                    </div>
+                </div>
+                <div class="video-item">
+                    <div class="video-thumbnail">
+                        <video controls poster="img/1.jpg">
+                            <source src="video5.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="video-details">
+                        <h3>舞龙舞狮表演精选</h3>
+                        <p>感受中国传统节庆文化的热闹氛围</p>
+                        <div class="video-meta">时长：20:30 | 观看次数：4,123</div>
+                    </div>
+                </div>
+                <div class="video-item">
+                    <div class="video-thumbnail">
+                        <video controls poster="img/2.jpg">
+                            <source src="video6.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="video-details">
+                        <h3>京剧经典唱段赏析</h3>
+                        <p>领略国粹艺术的魅力</p>
+                        <div class="video-meta">时长：30:00 | 观看次数：5,678</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第三列：文化讲座 -->
+        <section class="video-category">
+            <h2 class="category-title">文化讲座</h2>
+            <div class="video-list">
+                <div class="video-item">
+                    <div class="video-thumbnail">
+                        <video controls poster="img/1.jpg">
+                            <source src="video7.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="video-details">
+                        <h3>非遗保护与传承的意义</h3>
+                        <p>专家解读非物质文化遗产的重要性</p>
+                        <div class="video-meta">时长：45:00 | 观看次数：2,890</div>
+                    </div>
+                </div>
+                <div class="video-item">
+                    <div class="video-thumbnail">
+                        <video controls poster="img/2.jpg">
+                            <source src="video8.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="video-details">
+                        <h3>中国传统节日文化</h3>
+                        <p>深入了解节日背后的文化内涵</p>
+                        <div class="video-meta">时长：38:20 | 观看次数：3,234</div>
+                    </div>
+                </div>
+                <div class="video-item">
+                    <div class="video-thumbnail">
+                        <video controls poster="img/1.jpg">
+                            <source src="video9.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="video-details">
+                        <h3>民间故事的现代价值</h3>
+                        <p>传统故事在当代社会的意义</p>
+                        <div class="video-meta">时长：42:15 | 观看次数：2,567</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 回响巷 - 非遗文化平台 | 传承与弘扬中华优秀传统文化</p>
+        </div>
+    </footer>
+</body>
+</html>

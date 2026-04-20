@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录/注册 | 文化遗产平台</title>
+    <meta name="description" content="文化遗产平台登录注册页面">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: url('img/1.jpg') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .auth-container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: white;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .auth-header h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .auth-header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.4);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .auth-switch {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .auth-switch a {
+            color: #4ade80;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .auth-switch a:hover {
+            text-decoration: underline;
+        }
+
+        .captcha-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .captcha-input {
+            flex: 1;
+        }
+
+        .captcha-display {
+            padding: 10px 15px;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            min-width: 120px;
+            text-align: center;
+            user-select: none;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .error-message {
+            color: #ff6b6b;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .success-message {
+            color: #4ade80;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+            opacity: 0.8;
+        }
+
+        /* 网页名称区域样式 */
+        .site-name-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 80px; /* 普通网页名称高度 */
+            background: url('img/1.jpg') no-repeat center center;
+            background-size: cover;
+            opacity: 0.7; /* 图片2透明度70% */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .site-name {
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            background: rgba(255, 255, 255, 0.08); /* 10%透明度 */
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            padding: 10px 30px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-header">
+            <h2 id="authTitle">用户登录</h2>
+            <p id="authSubtitle">欢迎回来，请登录您的账户</p>
+        </div>
+
+        <!-- 登录表单 -->
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="loginEmail">邮箱号</label>
+                <input type="email" class="form-control" id="loginEmail" placeholder="请输入邮箱号" required>
+            </div>
+            <div class="form-group">
+                <label for="loginPassword">密码</label>
+                <input type="password" class="form-control" id="loginPassword" placeholder="请输入密码" required>
+            </div>
+            <div id="loginError" class="error-message"></div>
+            <button type="submit" class="btn-submit">登录</button>
+        </form>
+
+        <!-- 注册表单 -->
+        <form id="registerForm" class="hidden">
+            <div class="form-group">
+                <label for="registerUsername">用户名</label>
+                <input type="text" class="form-control" id="registerUsername" placeholder="请输入用户名" required>
+            </div>
+            <div class="form-group">
+                <label for="registerEmail">邮箱</label>
+                <input type="email" class="form-control" id="registerEmail" placeholder="请输入邮箱" required>
+            </div>
+            <div class="form-group">
+                <label for="registerPassword">密码</label>
+                <input type="password" class="form-control" id="registerPassword" placeholder="请输入密码" required>
+            </div>
+            <div class="form-group">
+                <label for="registerConfirmPassword">确认密码</label>
+                <input type="password" class="form-control" id="registerConfirmPassword" placeholder="请再次输入密码" required>
+            </div>
+            <div class="form-group">
+                <label>防人机验证</label>
+                <div class="captcha-container">
+                    <input type="text" class="form-control captcha-input" id="captchaInput" placeholder="请输入验证码" required>
+                    <div class="captcha-display" id="captchaDisplay">ABCD</div>
+                </div>
+            </div>
+            <div id="registerError" class="error-message"></div>
+            <div id="registerSuccess" class="success-message"></div>
+            <button type="submit" class="btn-submit">注册</button>
+        </form>
+
+        <div class="auth-switch">
+            <span id="switchText">还没有账户？</span>
+            <a id="switchLink" onclick="toggleAuthMode()">立即注册</a>
+        </div>
+    </div>
+
+    <script>
+        // 当前认证模式：'login' 或 'register'
+        let currentMode = 'login';
+        let generatedCaptcha = '';
+
+        // 切换登录/注册模式
+        function toggleAuthMode() {
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const authTitle = document.getElementById('authTitle');
+            const authSubtitle = document.getElementById('authSubtitle');
+            const switchText = document.getElementById('switchText');
+            const switchLink = document.getElementById('switchLink');
+
+            if (currentMode === 'login') {
+                currentMode = 'register';
+                loginForm.classList.add('hidden');
+                registerForm.classList.remove('hidden');
+                authTitle.textContent = '用户注册';
+                authSubtitle.textContent = '创建新账户，加入文化遗产平台';
+                switchText.textContent = '已有账户？';
+                switchLink.textContent = '立即登录';
+                generateCaptcha();
+            } else {
+                currentMode = 'login';
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
+                authTitle.textContent = '用户登录';
+                authSubtitle.textContent = '欢迎回来，请登录您的账户';
+                switchText.textContent = '还没有账户？';
+                switchLink.textContent = '立即注册';
+            }
+
+            // 清空错误信息
+            document.getElementById('loginError').textContent = '';
+            document.getElementById('registerError').textContent = '';
+            document.getElementById('registerSuccess').textContent = '';
+        }
+
+        // 生成随机验证码
+        function generateCaptcha() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let captcha = '';
+            for (let i = 0; i < 4; i++) {
+                captcha += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            generatedCaptcha = captcha;
+            document.getElementById('captchaDisplay').textContent = captcha;
+        }
+
+        // 表单验证
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        function validatePassword(password) {
+            return password.length >= 6;
+        }
+
+        // 登录表单提交
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const errorElement = document.getElementById('loginError');
+
+            errorElement.textContent = '';
+
+            if (!validateEmail(email)) {
+                errorElement.textContent = '请输入有效的邮箱地址';
+                return;
+            }
+
+            if (!validatePassword(password)) {
+                errorElement.textContent = '密码长度至少为6位';
+                return;
+            }
+
+            // 准备提交数据
+            const loginData = {
+                email: email,
+                password: password
+            };
+
+            try {
+                // 模拟API调用 - 替换为你的实际后端API地址
+                // const response = await fetch('YOUR_BACKEND_API/login', {
+                //     method: 'POST',
+                //     headers: {
+                //         'Content-Type': 'application/json'
+                //     },
+                //     body: JSON.stringify(loginData)
+                // });
+                // const result = await response.json();
+                
+                // 模拟成功响应
+                console.log('登录数据:', loginData);
+                
+                // 登录成功后跳转到主题内容页面
+                setTimeout(() => {
+                    window.location.href = 'main.html';
+                }, 500);
+                
+            } catch (error) {
+                errorElement.textContent = '登录失败，请稍后重试';
+                console.error('登录错误:', error);
+            }
+        });
+
+        // 注册表单提交
+        document.getElementById('registerForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const username = document.getElementById('registerUsername').value.trim();
+            const email = document.getElementById('registerEmail').value.trim();
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+            const captchaInput = document.getElementById('captchaInput').value.trim();
+            const errorElement = document.getElementById('registerError');
+            const successElement = document.getElementById('registerSuccess');
+
+            errorElement.textContent = '';
+            successElement.textContent = '';
+
+            if (username.length < 2) {
+                errorElement.textContent = '用户名至少需要2个字符';
+                return;
+            }
+
+            if (!validateEmail(email)) {
+                errorElement.textContent = '请输入有效的邮箱地址';
+                return;
+            }
+
+            if (!validatePassword(password)) {
+                errorElement.textContent = '密码长度至少为6位';
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                errorElement.textContent = '两次输入的密码不一致';
+                return;
+            }
+
+            if (captchaInput.toUpperCase() !== generatedCaptcha) {
+                errorElement.textContent = '验证码错误';
+                generateCaptcha();
+                document.getElementById('captchaInput').value = '';
+                return;
+            }
+
+            // 准备提交数据
+            const registerData = {
+                username: username,
+                email: email,
+                password: password
+            };
+
+            try {
+                // 模拟API调用 - 替换为你的实际后端API地址
+                // const response = await fetch('YOUR_BACKEND_API/register', {
+                //     method: 'POST',
+                //     headers: {
+                //         'Content-Type': 'application/json'
+                //     },
+                //     body: JSON.stringify(registerData)
+                // });
+                // const result = await response.json();
+                
+                // 模拟成功响应
+                console.log('注册数据:', registerData);
+                successElement.textContent = '注册成功！即将跳转到登录页面...';
+                
+                setTimeout(() => {
+                    toggleAuthMode();
+                    // 清空注册表单
+                    document.getElementById('registerForm').reset();
+                    generateCaptcha();
+                }, 1500);
+                
+            } catch (error) {
+                errorElement.textContent = '注册失败，请稍后重试';
+                console.error('注册错误:', error);
+            }
+        });
+
+        // 页面加载时生成验证码
+        generateCaptcha();
+
+        // 后端API配置 - 请在此处填写你的后端数据库地址
+        const API_CONFIG = {
+            // 登录接口
+            LOGIN_URL: 'YOUR_BACKEND_API/login',
+            // 注册接口  
+            REGISTER_URL: 'YOUR_BACKEND_API/register',
+            // 其他配置
+            TIMEOUT: 10000 // 10秒超时
+        };
+    </script>
+</body>
+</html>
